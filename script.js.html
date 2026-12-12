@@ -1,0 +1,408 @@
+<html>
+        <head><title>Downloaded HTML</title></head>
+        <body>
+            <pre style="white-space: pre-wrap; word-wrap: break-word;">
+// KİTABIN SİHİRLİ DÜNYASI
+// Ana sayfa ve menü geçişleri
+
+document.addEventListener("DOMContentLoaded", function () {
+  const pages = document.querySelectorAll(".page");
+  const nav = document.getElementById("mainNav");
+  const menuToggle = document.getElementById("menuToggle");
+
+  function showPage(pageId) {
+    pages.forEach(page => {
+      page.classList.toggle("active-page", page.id === pageId);
+    });
+
+    document.querySelectorAll("[data-page]").forEach(link => {
+      link.classList.toggle("active", link.dataset.page === pageId);
+    });
+
+    if (nav) nav.classList.remove("open");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  document.querySelectorAll("[data-page]").forEach(link => {
+    link.addEventListener("click", function (event) {
+      event.preventDefault();
+      showPage(this.dataset.page);
+    });
+  });
+
+  if (menuToggle && nav) {
+    menuToggle.addEventListener("click", function () {
+      nav.classList.toggle("open");
+    });
+  }
+
+  // Bildirim mesajı
+  function showToast(message) {
+    const toast = document.getElementById("toast");
+    if (!toast) return;
+
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    clearTimeout(window.toastTimer);
+    window.toastTimer = setTimeout(() => {
+      toast.classList.remove("show");
+    }, 2500);
+  }
+
+  // Kitaplar ve hikâyeler
+  const stories = [
+    {
+      id: 1,
+      title: "Sehrli Meşə",
+      genre: "Macəra",
+      grade: "II",
+      emoji: "🌳",
+      description: "Balaca dovşanın sehrli meşədəki macərası.",
+      content: `
+        <h2>Sehrli Meşə 🌳</h2>
+        <p>Bir zamanlar yaşıl və gözəl bir meşədə balaca dovşan yaşayırdı. Onun adı Mimo idi.</p>
+        <p>Bir gün Mimo meşədə gəzərkən parlaq bir işıq gördü. O, işığın gəldiyi tərəfə yaxınlaşdı.</p>
+        <p>Orada kiçik, parlaq bir açar tapdı. Açarın yanında belə yazılmışdı: "Yaxşılıq edən hər kəs möcüzə tapar."</p>
+        <p>Mimo açarı götürüb dostlarına göstərdi. Dostları ilə birlikdə meşənin sirrini araşdırmağa başladılar.</p>
+        <p>Onlar başa düşdülər ki, ən böyük sehr dostluq və birlikdir.</p>
+      `
+    },
+    {
+      id: 2,
+      title: "Cəsur Balaca Ulduz",
+      genre: "Nağıl",
+      grade: "III",
+      emoji: "⭐",
+      description: "Göydə parlamaq istəyən balaca ulduzun hekayəsi.",
+      content: `
+        <h2>Cəsur Balaca Ulduz ⭐</h2>
+        <p>Göy üzündə minlərlə ulduz yaşayırdı. Onların arasında balaca bir ulduz da var idi.</p>
+        <p>O, başqa ulduzlar kimi parlaq olmaq istəyirdi, amma öz işığına inanmırdı.</p>
+        <p>Bir gecə Yer üzündə balaca bir uşaq yolunu itirdi. Uşaq göyə baxdı və balaca ulduzun işığını gördü.</p>
+        <p>Ulduz bütün gücü ilə parladı. Uşaq həmin işığın köməyi ilə evinin yolunu tapdı.</p>
+        <p>Balaca ulduz başa düşdü ki, hər kəsin özünəməxsus bir bacarığı var.</p>
+      `
+    },
+    {
+      id: 3,
+      title: "Dostluğun Gücü",
+      genre: "Dostluq",
+      grade: "II",
+      emoji: "🐻",
+      description: "Bir-birinə kömək edən iki dost haqqında.",
+      content: `
+        <h2>Dostluğun Gücü 🐻</h2>
+        <p>Ayı Bal və tülkü Lala çox yaxın dost idilər.</p>
+        <p>Bir gün Lala çayın kənarında oynayarkən səbətini suya saldı.</p>
+        <p>O, çox kədərləndi. Bal dostunun yanına gəldi və ona kömək etməyə qərar verdi.</p>
+        <p>Onlar birlikdə uzun bir budaq tapdılar və səbəti sudan çıxardılar.</p>
+        <p>Lala dostuna təşəkkür etdi. Həmin gün onlar başa düşdülər ki, dostluq çətin anlarda daha da güclənir.</p>
+      `
+    },
+    {
+      id: 4,
+      title: "Ağıllı Tısbağa",
+      genre: "Nağıl",
+      grade: "IV",
+      emoji: "🐢",
+      description: "Səbirli olmağın və düşünməyin əhəmiyyəti.",
+      content: `
+        <h2>Ağıllı Tısbağa 🐢</h2>
+        <p>Bir meşədə heyvanlar arasında yarış keçirilirdi. Hamı ən sürətli olmaq istəyirdi.</p>
+        <p>Dovşan öz sürəti ilə fəxr edirdi. Tısbağa isə sakitcə hazırlaşırdı.</p>
+        <p>Yarış başlayanda dovşan çox irəli getdi və yorulub ağacın altında yatdı.</p>
+        <p>Tısbağa isə dayanmadı. Addım-addım irəlilədi və finişə birinci çatdı.</p>
+        <p>Heyvanlar anladılar ki, səbir və davamlılıq çox vacibdir.</p>
+      `
+    },
+    {
+      id: 5,
+      title: "Sehrli Bağ",
+      genre: "Təbiət",
+      grade: "III",
+      emoji: "🌷",
+      description: "Təbiəti qorumağı öyrədən maraqlı hekayə.",
+      content: `
+        <h2>Sehrli Bağ 🌷</h2>
+        <p>Aylin evlərinin yaxınlığında balaca bir bağ tapdı. Bağda rəngbərəng güllər var idi.</p>
+        <p>Amma güllərin bəziləri solmuş, torpaq isə qurumuşdu.</p>
+        <p>Aylin hər gün bağa su gətirdi və qurumuş yarpaqları təmizlədi.</p>
+        <p>Bir neçə gündən sonra bağ yenidən gözəlləşdi. Kəpənəklər və quşlar bağa qayıtdılar.</p>
+        <p>Aylin başa düşdü ki, təbiətə qayğı göstərmək hər kəsin borcudur.</p>
+      `
+    },
+    {
+      id: 6,
+      title: "Balaca İxtiraçı",
+      genre: "Macəra",
+      grade: "IV",
+      emoji: "💡",
+      description: "Yeni fikirlərin və yaradıcılığın hekayəsi.",
+      content: `
+        <h2>Balaca İxtiraçı 💡</h2>
+        <p>Murad yeni şeylər yaratmağı çox sevirdi. O, hər gün fərqli bir fikir düşünürdü.</p>
+        <p>Bir gün sinifdə müəllim uşaqlardan faydalı bir əşya hazırlamağı istədi.</p>
+        <p>Murad karton qutulardan qələm qabı düzəltdi. Dostları da ona kömək etdilər.</p>
+        <p>Onların hazırladığı qələm qabı bütün sinfin xoşuna gəldi.</p>
+        <p>Murad öyrəndi ki, yaxşı fikir və birlikdə çalışma gözəl nəticə yaradır.</p>
+      `
+    }
+  ];
+
+  let points = Number(localStorage.getItem("readingPoints")) || 0;
+  let completedStories = JSON.parse(localStorage.getItem("completedStories") || "[]");
+
+  function updateStatistics() {
+    const pointsElement = document.getElementById("points");
+    const storiesElement = document.getElementById("stories");
+
+    if (pointsElement) pointsElement.textContent = points;
+    if (storiesElement) storiesElement.textContent = completedStories.length;
+
+    localStorage.setItem("readingPoints", points);
+    localStorage.setItem("completedStories", JSON.stringify(completedStories));
+  }
+
+  function renderStories() {
+    const grid = document.getElementById("storyGrid");
+    if (!grid) return;
+
+    const classFilter = document.getElementById("classFilter");
+    const genreFilter = document.getElementById("genreFilter");
+    const searchInput = document.getElementById("searchInput");
+
+    const selectedClass = classFilter ? classFilter.value : "";
+    const selectedGenre = genreFilter ? genreFilter.value : "";
+    const search = searchInput ? searchInput.value.toLowerCase().trim() : "";
+
+    const filtered = stories.filter(story => {
+      const matchesClass = !selectedClass || story.grade === selectedClass;
+      const matchesGenre = !selectedGenre || story.genre === selectedGenre;
+      const matchesSearch =
+        story.title.toLowerCase().includes(search) ||
+        story.description.toLowerCase().includes(search);
+
+      return matchesClass && matchesGenre && matchesSearch;
+    });
+
+    grid.innerHTML = "";
+
+    if (filtered.length === 0) {
+      grid.innerHTML = '<p class="empty-message">Axtarışınıza uyğun hekayə tapılmadı. Başqa söz yoxlayın. 😊</p>';
+      return;
+    }
+
+    filtered.forEach(story => {
+      const card = document.createElement("article");
+      card.className = "book-card story-card";
+
+      card.innerHTML = `
+        <div class="story-cover">${story.emoji}</div>
+        <h3>${story.title}</h3>
+        <p>${story.description}</p>
+        <div class="story-meta">
+          <span>${story.grade} sinif</span>
+          <span>${story.genre}</span>
+        </div>
+        <button class="btn btn-primary" data-story="${story.id}">Oxumağa başla 📖</button>
+      `;
+
+      grid.appendChild(card);
+    });
+
+    grid.querySelectorAll("[data-story]").forEach(button => {
+      button.addEventListener("click", () => {
+        openStory(Number(button.dataset.story));
+      });
+    });
+  }
+
+  function openStory(id) {
+    const story = stories.find(item => item.id === id);
+    if (!story) return;
+
+    const content = document.getElementById("storyContent");
+    if (content) {
+      content.innerHTML = `
+        <div class="story-meta">
+          <span>${story.grade} sinif</span>
+          <span>${story.genre}</span>
+        </div>
+        ${story.content}
+        <button class="btn btn-primary" id="finishStory">Hekayəni bitirdim ⭐</button>
+      `;
+
+      document.getElementById("finishStory").addEventListener("click", () => {
+        if (!completedStories.includes(id)) {
+          completedStories.push(id);
+          points += 10;
+          updateStatistics();
+          showToast("Əla! 10 xal qazandınız! 🎉");
+        } else {
+          showToast("Bu hekayəni artıq oxumusunuz! 😊");
+        }
+      });
+    }
+
+    showPage("story");
+  }
+
+  const classFilter = document.getElementById("classFilter");
+  const genreFilter = document.getElementById("genreFilter");
+  const searchInput = document.getElementById("searchInput");
+
+  if (classFilter) classFilter.addEventListener("change", renderStories);
+  if (genreFilter) genreFilter.addEventListener("change", renderStories);
+  if (searchInput) searchInput.addEventListener("input", renderStories);
+
+  // Lüğət
+  const words = [
+    { word: "Cəsur", meaning: "Qorxmayan, çətinlikdən çəkinməyən." },
+    { word: "Mehriban", meaning: "Başqalarına sevgi və qayğı ilə yanaşan." },
+    { word: "Macəra", meaning: "Maraqlı və qeyri-adi hadisə." },
+    { word: "Səbir", meaning: "Tələsmədən gözləmək və dözümlü olmaq." },
+    { word: "Təbiət", meaning: "Ağaclar, çiçəklər, heyvanlar, su və ətrafımızdakı dünya." },
+    { word: "İxtira", meaning: "Yeni və faydalı bir şey yaratmaq." },
+    { word: "Dostluq", meaning: "Bir-birini sevmək, dəstəkləmək və kömək etmək." },
+    { word: "Möcüzə", meaning: "Çox təəccüblü və qeyri-adi hadisə." }
+  ];
+
+  const wordGrid = document.getElementById("wordGrid");
+
+  if (wordGrid) {
+    wordGrid.innerHTML = words.map(item => `
+      <article class="word-card">
+        <h3>${item.word}</h3>
+        <p>${item.meaning}</p>
+      </article>
+    `).join("");
+  }
+
+  // Kiçik bilik oyunu
+  const questions = [
+    {
+      question: "Hekayədə Mimo hansı heyvandır?",
+      options: ["Dovşan", "Ayı", "Tülkü"],
+      answer: "Dovşan"
+    },
+    {
+      question: "Dostluq nə deməkdir?",
+      options: ["Dalaşmaq", "Bir-birinə kömək etmək", "Tək qalmaq"],
+      answer: "Bir-birinə kömək etmək"
+    },
+    {
+      question: "Təbiəti qorumaq üçün nə etməliyik?",
+      options: ["Ağacları kəsməliyik", "Zibili yerə atmalıyıq", "Ətrafı təmiz saxlamalıyıq"],
+      answer: "Ətrafı təmiz saxlamalıyıq"
+    },
+    {
+      question: "Səbirli olmaq nə deməkdir?",
+      options: ["Dərhal imtina etmək", "Dözüm göstərmək", "Başqalarını incitmək"],
+      answer: "Dözüm göstərmək"
+    }
+  ];
+
+  let currentQuestion = 0;
+  let quizAnswered = false;
+
+  function showQuestion() {
+    const questionElement = document.getElementById("quizQuestion");
+    const optionsElement = document.getElementById("quizOptions");
+    const feedback = document.getElementById("quizFeedback");
+
+    if (!questionElement || !optionsElement) return;
+
+    const question = questions[currentQuestion];
+    quizAnswered = false;
+
+    questionElement.textContent = question.question;
+    optionsElement.innerHTML = "";
+    if (feedback) feedback.textContent = "";
+
+    question.options.forEach(option => {
+      const button = document.createElement("button");
+      button.textContent = option;
+      button.addEventListener("click", () => checkAnswer(option));
+      optionsElement.appendChild(button);
+    });
+  }
+
+  function checkAnswer(answer) {
+    if (quizAnswered) return;
+    quizAnswered = true;
+
+    const correct = answer === questions[currentQuestion].answer;
+    const feedback = document.getElementById("quizFeedback");
+
+    if (correct) {
+      points += 5;
+      updateStatistics();
+      if (feedback) feedback.textContent = "Afərin! Düzgün cavabdır! 🎉 +5 xal";
+    } else {
+      if (feedback) feedback.textContent =
+        "Bir daha düşün! Düzgün cavab: " + questions[currentQuestion].answer + " 😊";
+    }
+
+    const options = document.querySelectorAll("#quizOptions button");
+    options.forEach(button => button.disabled = true);
+
+    const nextButton = document.getElementById("nextQuestion");
+    if (nextButton) {
+      nextButton.textContent = currentQuestion === questions.length - 1
+        ? "Yenidən başla"
+        : "Növbəti sual";
+    }
+  }
+
+  const nextButton = document.getElementById("nextQuestion");
+  if (nextButton) {
+    nextButton.addEventListener("click", () => {
+      if (!quizAnswered) {
+        showToast("Əvvəlcə cavab seçin! 😊");
+        return;
+      }
+
+      currentQuestion = (currentQuestion + 1) % questions.length;
+      showQuestion();
+    });
+  }
+
+  showQuestion();
+
+  // Personaj yaratmaq
+  const avatar = document.getElementById("avatar");
+  const characterButtons = document.querySelectorAll(".character-choices button");
+
+  characterButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      if (avatar) avatar.textContent = button.textContent;
+      characterButtons.forEach(item => item.classList.remove("selected"));
+      button.classList.add("selected");
+      localStorage.setItem("myAvatar", button.textContent);
+      showToast("Personajınız hazırdır! ✨");
+    });
+  });
+
+  const savedAvatar = localStorage.getItem("myAvatar");
+  if (savedAvatar && avatar) avatar.textContent = savedAvatar;
+
+  // Başlanğıc statistikası
+  updateStatistics();
+  renderStories();
+
+  // Digər səhifələrdəki səhifə keçid düymələri
+  document.querySelectorAll("[data-go]").forEach(button => {
+    button.addEventListener("click", () => showPage(button.dataset.go));
+  });
+
+  // Səhifə funksiyalarını digər düymələr üçün əlçatan edirik
+  window.openBook = function (id) {
+    openStory(Number(id));
+  };
+
+  window.openStory = openStory;
+});
+</pre>
+        </body>
+    </html>
